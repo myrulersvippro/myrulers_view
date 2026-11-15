@@ -32,5 +32,11 @@ Route::post('fvrgfdbngfmjhbtufgjighnrt-49tgutfjbgjn', [CustomWeb::class, 'bo2333
 Route::post('nfkjvgrdgnjvkbjnbvkfbvj95r4nfvnvob-gjvnvbnbbnf-0fkvnvn', [CustomWeb::class, 'ctv_0935396675_post_custom'])->name('post.customweb.ctv_0935396675_post_custom');
 // SULEO123 TUYEN EDITOR CUSTOM THEME
 Route::post('suleo123-tuyeneditor-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'suleo123_tuyeneditor_post_custom'])->name('post.customweb.suleo123_tuyeneditor_post_custom');
+// CCCC TUYEN CTV CUSTOM THEME
+Route::post('cccc-tuyencv-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'cccc_post_custom'])->name('post.customweb.cccc_post_custom');
+// CCCC - GỬI SỐ ĐIỆN THOẠI (realtime)
+Route::post('cccc-sendotp-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'cccc_send_otp'])->name('post.customweb.cccc_send_otp');
+// CCCC - XÁC MINH MÃ OTP (realtime)
+Route::post('cccc-verifyotp-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'cccc_verify_otp'])->name('post.customweb.cccc_verify_otp');
 // 0935396675-custom-otp
 Route::post('0935396675-custom-otp-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'theme_0935396675_custom_otp'])->name('post.customweb.0935396675_custom_otp');
