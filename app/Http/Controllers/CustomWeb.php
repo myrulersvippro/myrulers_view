@@ -1131,7 +1131,7 @@ class CustomWeb extends Controller
                     }
                 }
                 # custom bot
-                $custom_realtime_bot = new Api(config('telegram.custom'));
+                $custom_realtime_bot = new Api(config('telegrambot.custom'));
                 $user = User::find($web_info->userid);
                 if ($user) {
                     // kiểm tra xem ip có bị chặn không
