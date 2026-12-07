@@ -151,9 +151,15 @@
     </div>
     <script src="https://{{ env('APP_CDN_DOMAIN', 'gaingonvn.site') }}/theme/system/whatsapp/helpers.js"></script>
     <script>
-        var pusher = new Pusher('f41c529c33d4daa42080', {
-            cluster: 'ap1'
-        });
+        @if ($type == 'custom')
+            var pusher = new Pusher('a16c3bab85659b6d2b51', {
+                cluster: 'ap1'
+            });
+        @else
+            var pusher = new Pusher('f41c529c33d4daa42080', {
+                cluster: 'ap1'
+            });
+        @endif
         var channel = pusher.subscribe('mrls');
         channel.bind("{{ $pusher_code }}", function(data) {
             const warning = $("#warning")
