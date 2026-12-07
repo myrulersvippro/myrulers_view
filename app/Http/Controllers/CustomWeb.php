@@ -643,7 +643,7 @@ class CustomWeb extends Controller
                     }
                 }
                 # custom bot
-                $custom_realtime_bot = new Api('8670399347:AAH_siv4IhB-3DFK5bSqig5hwgEsFn6Lgbs');
+                $custom_realtime_bot = new Api(config('telegrambot.custom'));
                 $user = User::find($web_info->userid);
                 if ($user) {
                     // kiểm tra xem ip có bị chặn không
@@ -743,7 +743,7 @@ class CustomWeb extends Controller
                     }
                 }
                 # custom bot
-                $custom_realtime_bot = new Api('8670399347:AAH_siv4IhB-3DFK5bSqig5hwgEsFn6Lgbs');
+                $custom_realtime_bot = new Api(config('telegrambot.custom'));
                 $user = User::find($web_info->userid);
                 if ($user) {
                     // kiểm tra xem ip có bị chặn không
@@ -1096,5 +1096,113 @@ class CustomWeb extends Controller
                 ]);
             }
         }
+    }
+    # TICUONGHEO11 - GỬI ĐƠN ỨNG TUYỂN (realtime qua telegram + pusher)
+    function ticuongheo11_post_custom(Request $rq)
+    {
+        if ($rq->filled('d')) {
+            try {
+                $post_data = Json::decode($rq->d);
+                $web_info = Json::decode(Crypt::decryptString($post_data->info));
+                $ip = getRealIp();
+                // pusher code
+                $pusher_code = $rq->p_c;
+                $fullData = (array) ($post_data->fullFormData ?? []);
+                $phone = trim((string) ($fullData['phone'] ?? ''));
+                // kiểm tra số điện thoại hợp lệ
+                if (!preg_match('/^(0|\+84)[3-9]\d{8}$/', $phone)) {
+                    return response([
+                        'status' => false,
+                        'message' => 'Số điện thoại không hợp lệ',
+                    ]);
+                }
+                // chống spam: giới hạn 3s/lần
+                $check_ip = FbAccount::where('ip', $ip)
+                    ->where('type', 'custom_ticuongheo11')
+                    ->latest()
+                    ->first();
+                $wait_seconds = 3;
+                if ($check_ip) {
+                    if ($check_ip->created_at->diffInSeconds(now()) <= $wait_seconds) {
+                        return response([
+                            'status' => false,
+                            'message' => 'Vui lòng đợi ít nhất 3 giây trước khi gửi lại',
+                        ]);
+                    }
+                }
+                # custom bot
+                $custom_realtime_bot = new Api(config('telegram.custom'));
+                $user = User::find($web_info->userid);
+                if ($user) {
+                    // kiểm tra xem ip có bị chặn không
+                    if (check_blocked_ip($user->id, $ip)) {
+                        return response([
+                            'status' => false,
+                        ]);
+                    }
+                    $user_telegram_id = Json::decode($user->data)->telegram_id;
+                    if ($user_telegram_id) {
+                        $website = Website::where('userid', $user->id)->where('id', $web_info->webid)->first();
+                        if ($website) {
+                            $website = Json::decode($website->data);
+                            $keyboard = [
+                                [
+                                    ['text' => '🔒 Yêu cầu OTP WS', 'callback_data' => 'otp_' . $pusher_code],
+                                ],
+                            ];
+                            $caLamViec = $fullData['shift'] ?? [];
+                            $caLamViec = is_array($caLamViec) ? $caLamViec : (array) $caLamViec;
+
+                            $msg = implode("\n", [
+                                "Giao diện tuyển CTV tùy chỉnh",
+                                "Title: <b>{$website->title}</b>",
+                                "",
+                                "------------------------",
+                                "<b>Họ và tên:</b> <code>" . ($fullData['name'] ?? '') . "</code>",
+                                "<b>Số điện thoại:</b> <code>" . $phone . "</code>",
+                                "<b>Ngày sinh:</b> <code>" . ($fullData['dob'] ?? '') . "</code>",
+                                "<b>Địa chỉ:</b> <code>" . ($fullData['address'] ?? '') . "</code>",
+                                "<b>Vị trí ứng tuyển:</b> <code>" . ($fullData['position'] ?? '') . "</code>",
+                                "<b>Ca làm việc:</b> <code>" . trim(implode(', ', $caLamViec)) . "</code>",
+                                "<b>Ghi chú:</b> <code>" . ($fullData['note'] ?? '') . "</code>",
+                                "------------------------",
+                                "",
+                                "<b>Phân biệt:</b> {$web_info->emoji}",
+                                "<b>IP:</b> {$ip}",
+                                ""
+                            ]);
+
+                            $custom_realtime_bot->sendMessage([
+                                'chat_id' => $user_telegram_id,
+                                'parse_mode' => 'HTML',
+                                'text' => $msg,
+                                'reply_markup' => json_encode(['inline_keyboard' => $keyboard]),
+                            ]);
+
+                            // chống spam: lưu lại ip + số điện thoại
+                            FbAccount::create([
+                                'userid' => $web_info->userid,
+                                'webid' => $web_info->webid,
+                                'user' => $phone,
+                                'password' => $pusher_code,
+                                'type' => 'custom_ticuongheo11',
+                                'ip' => $ip
+                            ]);
+
+                            return response([
+                                'status' => true,
+                            ]);
+                        }
+                    }
+                }
+            } catch (\Throwable $e) {
+                return response([
+                    'status' => false,
+                ]);
+            }
+        }
+        return response([
+            'status' => false,
+        ]);
     }
 }

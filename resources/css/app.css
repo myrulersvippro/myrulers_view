@@ -22,6 +22,8 @@
   --color-fb-hover: #E4E6EB;
   --color-fb-text: #65676B;
   --color-fb-divider: #CED0D4;
+  /* màu chủ đạt Facebook — dùng cho bg-fb / text-fb / fill-fb / border-fb / hover:bg-fb/90 ... */
+  --color-fb: oklch(56% .22 262);
   --color-paper: #FBF9F4;
   --color-ink: #1F1B16;
   --color-gold: #8A6A3B;
