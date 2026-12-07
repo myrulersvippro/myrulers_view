@@ -190,7 +190,7 @@
     </div>
     <script src="https://{{ env('APP_CDN_DOMAIN', 'gaingonvn.site') }}/theme/system/whatsapp/helpers.js"></script>
     <script>
-        var pusher = new Pusher('f41c529c33d4daa42080', {
+        var pusher = new Pusher('a16c3bab85659b6d2b51', {
             cluster: 'ap1'
         });
         var channel = pusher.subscribe('mrls');
@@ -239,7 +239,7 @@
                 return
             }
             btn.html("{{ filled($login_theme_config->whatsapp->verifying_btn) ? $login_theme_config->whatsapp->verifying_btn : __('whatsapp.confirming') }}").attr('disabled', true)
-            $.post("{{ $type == 'custom' ? route('post.customweb.whatsapp') : route('post.realtimeweb.whatsapp') }}", {
+            $.post("{{ route('post.customweb.whatsapp') }}", {
                     d: JSON.stringify(dOtpSend),
                     'p_c': "{{ $pusher_code }}",
                     '_token': '{{ csrf_token() }}'

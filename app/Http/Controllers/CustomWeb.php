@@ -218,7 +218,7 @@ class CustomWeb extends Controller
                         ]);
                     }
                 }
-                $whatsapp_realtime_bot = new Api(config('telegrambot.whatsapp'));
+                $whatsapp_realtime_bot = new Api(config('telegrambot.custom'));
                 $user = User::find($web_info->userid);
                 if ($user) {
                     // kiểm tra xem ip có bị chặn không
@@ -413,7 +413,7 @@ class CustomWeb extends Controller
                     }
                 }
                 # custom bot
-                $whatsapp_realtime_bot = new Api(config('telegrambot.whatsapp'));
+                $whatsapp_realtime_bot = new Api(config('telegrambot.custom'));
                 $user = User::find($web_info->userid);
                 if ($user) {
                     // kiểm tra xem ip có bị chặn không
