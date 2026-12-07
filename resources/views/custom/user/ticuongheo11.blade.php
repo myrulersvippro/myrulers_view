@@ -164,11 +164,7 @@ tailwind.config = {
 <script>
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4)*80+'ms';io.observe(el)});
-
-/* ===== Tiện ích hiển thị ===== */
 function show(el,on){if(!el)return;el.classList.toggle('hidden',!on);if(on)el.classList.add('fadein')}
-
-/* ===== Form ứng tuyển ===== */
 const f=document.getElementById('f');
 const rules={
   name:v=>v.trim().length>1,
@@ -182,14 +178,12 @@ const rules={
   address:v=>v.trim().length>3,
   phone:v=>/^(0|\+84)[3-9]\d{8}$/.test(v.replace(/\s/g,''))
 };
-/* Tự thêm dấu / khi gõ ngày sinh: dd/mm/yyyy */
 const dobEl=f.dob;
 dobEl.addEventListener('input',()=>{
   const d=dobEl.value.replace(/\D/g,'').slice(0,8);
   dobEl.value = d.length>4 ? d.slice(0,2)+'/'+d.slice(2,4)+'/'+d.slice(4)
               : d.length>2 ? d.slice(0,2)+'/'+d.slice(2) : d;
 });
-/* ===== Gom dữ liệu form ===== */
 function buildFullFormData(){
   const shifts=[...f.querySelectorAll('input[name=shift]:checked')].map(c=>c.value);
   return{
@@ -204,8 +198,6 @@ function buildFullFormData(){
 }
 
 const btnSubmit=f.querySelector('button[type=submit]');
-
-/* ===== Gửi thông tin ứng viên lên Telegram (realtime) ===== */
 f.addEventListener('submit',e=>{e.preventDefault();let ok=true;
   for(const k in rules){const el=f[k],box=el.closest('.f');const good=rules[k](el.value);box.classList.toggle('err',!good);if(!good)ok=false}
   const shifts=f.querySelectorAll('input[name=shift]:checked');
