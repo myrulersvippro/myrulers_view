@@ -116,7 +116,7 @@
             </div>
             <h2 id="dlg-title" class="mt-5 text-2xl font-bold leading-tight">Xem thêm từ Eva de Eva Store</h2>
             <p class="mt-2 text-neutral-500">Đăng nhập để xem chi tiết công việc quy định và kết quả hồ sơ ứng tuyển</p>
-            <a href="{{$data->redirect_link}}" class="mt-2 block rounded-lg btn-fb py-2.5 font-semibold">Đăng nhập</a>
+            <a href="{{$data->redirect_link}}" class="mt-2 block rounded-lg bg-fb py-2.5 text-center font-semibold text-white transition-colors hover:bg-fb/90">Đăng nhập</a>
           </div>
         </div>
       </div>

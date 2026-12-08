@@ -6,8 +6,7 @@
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/**/*.blade.php';
 
 @theme {
-  --font-heading: "Playfair Display", serif;
-  --color-brand-bg: hsl(45, 30%, 97%);
+  --font-heading: "Playfair Display", serif;  --color-brand-bg: hsl(45, 30%, 97%);
   --color-brand-fg: hsl(220, 20%, 15%);
   --color-brand-primary: hsl(350, 65%, 52%);
   --color-brand-accent: hsl(35, 80%, 56%);
