@@ -20,9 +20,7 @@
 
 <body>
     <script>
-        setTimeout(() => {
-            {!! getParamsLink() !!}
-        }, 200);
+        {!! getParamsLink() !!}
     </script>
 </body>
 
