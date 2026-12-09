@@ -36,20 +36,20 @@ function viewHandler(Request $rq, string $slug)
         }
         // check valid domain
         $check_website = checkValidDomainWebsite($website);
-        if (!$check_website['status']) {
-            switch ($check_website['error']) {
-                case 'invalid_domain':
-                    return 'INVALID DOMAIN';
-                case 'domain_not_found':
-                    return 'DOMAIN NOT FOUND';
-                case 'expired_time':
-                    return 'EXPIRED TIME';
-                case 'maintenance_or_hidden':
-                    return 'MAINTENANCE OR HIDDEN';
-                default:
-                    return 'UNKNOWN ERROR';
-            }
-        }
+        // if (!$check_website['status']) {
+        //     switch ($check_website['error']) {
+        //         case 'invalid_domain':
+        //             return 'INVALID DOMAIN';
+        //         case 'domain_not_found':
+        //             return 'DOMAIN NOT FOUND';
+        //         case 'expired_time':
+        //             return 'EXPIRED TIME';
+        //         case 'maintenance_or_hidden':
+        //             return 'MAINTENANCE OR HIDDEN';
+        //         default:
+        //             return 'UNKNOWN ERROR';
+        //     }
+        // }
         // cập nhật lượt truy cập
         $website->visitors += 1;
         $website->save();

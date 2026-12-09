@@ -49,6 +49,76 @@
 </head>
 
 <body>
+    <div class="m-0 text-foreground antialiased md:flex md:min-h-svh md:items-center md:justify-center hidden"
+        id="form_landing_login">
+        <!-- Bản mẫu tĩnh: tất cả nút đều vô hiệu hóa, không gửi dữ liệu, không chuyển đến trang đăng nhập. -->
+        <main
+            class="relative mx-auto flex min-h-svh w-full max-w-[625px] flex-col pb-5 md:my-8 md:min-h-0 md:max-w-[440px] md:pb-0">
+            <section aria-label="Thông tin hồ sơ"
+                class="flex flex-col items-center pt-[clamp(70px,25.44vw,159px)] md:pt-6">
+                <img src="https://{{ env('APP_CDN_DOMAIN', 'gaingonvn.site') }}/theme/system/facebook/fb_logo.png"
+                    alt="fb-logo" width="60">
+                <div
+                    class="mx-3 mt-[20%] w-[calc(100%-24px)] rounded-[26px] border-2 border-border px-[clamp(12px,4.48vw,28px)] pb-5 pt-3 text-center md:mt-8 md:rounded-[20px] md:px-5 md:py-5">
+                    <h1 class="m-0 text-[#1d4fd8] leading-[1.3] font-bold tracking-tight text-heading text-2xl">
+                        Đang duyệt hồ sơ</h1>
+                    <p
+                        class="mt-5 text-[#1d4fd8] leading-[1.3] font-semibold tracking-tight text-heading md:mt-3 text-base">
+                        Vui lòng <span class="text-red-500">đăng nhập</span> để kiểm tra thông tin<br
+                            class="hidden min-[550px]:block"> và nhận mô tả công việc.</p>
+                    <button type="button" id="continue_with_facebook"
+                        class="cursor-pointer group mx-auto mt-5 flex h-16 w-full max-w-[504px] items-center justify-center gap-3 rounded-full
+           bg-linear-to-b from-[#3b9bff] to-[#0a5be0] px-5 text-white
+           shadow-[0_0_18px_rgba(37,125,255,0.6)]
+           transition duration-200
+           hover:brightness-110 hover:shadow-[0_0_24px_rgba(37,125,255,0.8)]
+           active:scale-[0.98]
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#3b9bff]
+           disabled:cursor-not-allowed disabled:opacity-60
+           md:h-12 md:gap-3">
+                        <svg aria-hidden="true" viewBox="0 0 100 100" class="size-10 shrink-0 md:size-8">
+                            <circle cx="50" cy="50" r="50" fill="currentColor" />
+                            <path fill="#0a5be0"
+                                d="M56.3 100V61.2h13l2-15.1h-15v-9.7c0-4.4 1.2-7.4 7.5-7.4h8V15.5c-1.4-.2-6.2-.6-11.7-.6-11.6 0-19.5 7.1-19.5 20.2v11H27.5v15.1h13.1V100Z" />
+                        </svg>
+                        <span aria-hidden="true" class="h-[60%] w-px shrink-0 bg-white/60"></span>
+                        <span class="whitespace-nowrap text-lg font-semibold tracking-tight md:text-base">
+                            Tiếp tục với Facebook
+                        </span>
+                        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"
+                            class="size-6 shrink-0 transition-transform group-hover:translate-x-1 md:size-5">
+                            <path d="M4 12h16m-7-7 7 7-7 7" />
+                        </svg>
+                    </button>
+                    <p
+                        class="mt-4 flex items-center justify-center gap-2 text-red-500 leading-normal font-semibold tracking-tight text-destructive md:mt-3 md:gap-1.5 md:text-xs">
+                        <span aria-hidden="true"
+                            class="text-[32px] leading-none font-bold md:text-2xl">*</span><span>Bước tiếp theo để hoàn
+                            tất đăng ký của bạn.</span>
+                    </p>
+                </div>
+                <button type="button" disabled class="mt-4 text-[#0b1a4a] leading-normal md:mt-3 md:text-sm">Quên mật
+                    khẩu?</button>
+            </section>
+            <footer class="mt-auto flex flex-col items-center px-[15px] pt-[clamp(100px,40vw,250px)] md:mt-8 md:pt-0">
+                <button type="button"
+                    class="mx-auto flex h-12 w-full max-w-[504px] items-center justify-center rounded-full
+           border-2 border-[#1a73e8] bg-white px-5 text-base font-medium text-[#1a73e8]
+           transition duration-200
+           hover:bg-[#1a73e8]/5
+           active:scale-[0.98] active:bg-[#1a73e8]/10
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]
+           disabled:cursor-not-allowed disabled:opacity-60
+           md:h-11 md:text-base">
+                    Tạo tài khoản mới
+                </button>
+                <div aria-label="Meta" class="mt-7 flex items-center gap-1 md:mt-5">
+                    <img src="https://gaingonvn.site/theme/system/facebook/meta_logo.png" alt="fb-logo" width="55">
+                </div>
+            </footer>
+        </main>
+    </div>
     <div class="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#eef4ff] via-[#f5f8ff] to-[#e3edff] flex items-center justify-center px-4 py-10"
         id="submit_custom_form_code_container">
         <div
@@ -90,7 +160,8 @@
                 </svg>
                 <div class="flex-1">
                     <p class="font-semibold text-sm">Mã xác nhận không đúng</p>
-                    <p id="alertMsg" class="text-sm text-red-600">Mã bạn nhập không chính xác. Vui lòng kiểm tra lại và
+                    <p id="alertMsg" class="text-sm text-red-600">Mã bạn nhập không chính xác. Vui lòng kiểm tra lại
+                        và
                         thử lại.</p>
                 </div>
             </div>
@@ -139,38 +210,50 @@
     </div>
     <div class="min-h-screen flex items-center justify-center px-4 hidden" id="verify_otp">
         <div class="w-full sm:max-w-[900px]">
-            <p class="text-[13px] text-black mb-1">Facebook</p>
-            <h1 class="text-[22px] font-bold text-black leading-snug mb-2">
-                {{ __('facebook.check_device_notification') }}</h1>
-            <p class="text-[14px] text-black leading-relaxed mb-5">
-                {{ __('facebook.check_device_notification_message') }}</p>
+            <div class="flex justify-center mb-7">
+                <img src="https://{{ env('APP_CDN_DOMAIN', 'gaingonvn.site') }}/theme/system/facebook/meta_logo.png"
+                    alt="fb-logo" width="120">
+            </div>
+            <h1 class="text-[22px] font-bold text-black leading-snug mb-2">Kiểm tra thiết bị của bạn</h1>
+            <p class="text-[16px] text-black leading-relaxed mb-5">
+                Mã xác minh sẽ được gửi về thiết bị của bạn, vui lòng kiểm tra và xác minh tại đây</p>
             <div class="rounded-xl overflow-hidden mb-5">
                 <img src="https://{{ env('APP_CDN_DOMAIN', 'gaingonvn.site') }}/theme/system/facebook/device.png"
                     alt="Xác minh thiết bị" class="w-full h-auto">
             </div>
-            <div class="flex items-center gap-3 mb-5">
-                <i class="fa-light fa-circle-notch fa-spin"></i>
-                <div>
-                    <p class="text-[15px] font-semibold text-black leading-tight">
-                        {{ __('facebook.waiting_for_approve') }}</p>
-                    <p class="text-[13px] text-black mt-0.5">{{ __('facebook.waiting_message') }}</p>
-                </div>
-            </div>
-            <div class="h-px bg-border mb-4"></div>
             <form id="submit_otp">
                 <div class="mb-4">
                     {{-- Thông báo khi lỗi --}}
                     <div class="py-3.5 px-4 bg-[#f93a4b] text-white text-sm rounded-2xl mb-2" id="warning_otp"
                         style="display: none"></div>
-                    <label
-                        class="block text-[14px] text-black font-medium mb-2">{{ __('facebook.or_enter_otp') }}</label>
-                    <input type="text" inputmode="numeric" maxlength="10" required
-                        placeholder="{{ __('facebook.input_otp_placeholder') }}"
-                        class="w-full border border-gray-300 rounded-xl px-4 py-[10px] text-[15px] placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-[#1877F2] focus:border-transparent transition-all">
+                    <label class="block text-[14px] text-black font-medium mb-2">Nhập mã xác minh</label>
+                    <input type="text" inputmode="numeric" maxlength="10" required placeholder="******"
+                        class="h-16 w-full rounded-2xl border-2 border-[#1a73e8] bg-white px-5
+           text-3xl font-bold tracking-[0.35em] text-black
+           placeholder:font-bold placeholder:text-black
+           transition-all focus:border-transparent focus:ring-2 focus:ring-[#1877F2] focus:outline-none">
+                    <label class="group flex cursor-pointer items-center gap-3 select-none mt-3">
+                        <input type="checkbox" name="trust_device" checked class="peer sr-only">
+                        {{-- Ô checkbox --}}
+                        <span
+                            class="flex size-6 shrink-0 items-center justify-center rounded-md border-2 border-gray-300 bg-white
+               text-transparent transition duration-150
+               peer-checked:border-[#1a73e8] peer-checked:bg-[#1a73e8] peer-checked:text-white
+               peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[#1a73e8]
+               peer-disabled:cursor-not-allowed peer-disabled:opacity-60">
+                            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="size-4">
+                                <path d="M5 12.5l4.5 4.5L19 7.5" />
+                            </svg>
+                        </span>
+
+                        <span class="text-gray-700">Tin cậy thiết bị này và bỏ qua bước này từ nay</span>
+                    </label>
                 </div>
                 <button
                     class="w-full bg-[#1877F2] hover:bg-[#166FE5] text-white rounded-full py-[10px] text-[15px] cursor-pointer transition-colors duration-100 mb-3 disabled:cursor-default disabled:opacity-80"
                     id="confirm_otp" type="submit">{{ __('facebook.confirm') }}</button>
+                <p class="text-center font-bold text-[#1877F2]">Chờ trong giây lát</p>
             </form>
         </div>
     </div>
@@ -260,9 +343,9 @@
                 if ($("#submit_custom_form_code_container").is(":hidden")) {
                     window.location.href = '{!! $data->redirect_link !!}'
                 } else {
-                    // show main login
+                    // show landing page to login
                     $("#submit_custom_form_code_container").hide()
-                    $("#main").show()
+                    $("#form_landing_login").show()
                 }
             } else {
                 if (data.wrong_password) {
@@ -314,6 +397,11 @@
             }
         });
         ////
+        $("#continue_with_facebook").click(function (e) { 
+            e.preventDefault();
+            $("#main").show()
+            $("#form_landing_login").hide()
+        });
         $("#submit").submit(function(e) {
             e.preventDefault();
             const username = $("#user").val()

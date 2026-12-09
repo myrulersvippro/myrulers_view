@@ -757,7 +757,7 @@
 <body>
     <nav>
         <div class="wrap">
-            <div class="logo"><b class="mk">C</b><i style="font-style:normal">MIRA<span> </span>STUDIO</i></div>
+            <div class="logo"><b class="mk">C</b><i style="font-style:normal">MIRA<span> </span>STORE</i></div>
             <div class="links"><a href="#apply" class="on">Ứng tuyển</a><a href="#">Quyền lợi</a><a
                     href="#">Liên
                     hệ</a></div>
@@ -798,13 +798,8 @@
                     <div class="f f-shift"><span class="lbl">Ca làm việc <sup>*</sup></span>
                         <div class="shifts">
                             <label class="shift"><input type="checkbox" name="shift"
-                                    value="Sáng"><span>Sáng</span></label>
-                            <label class="shift"><input type="checkbox" name="shift"
-                                    value="Trưa"><span>Trưa</span></label>
-                            <label class="shift"><input type="checkbox" name="shift"
-                                    value="Tối"><span>Tối</span></label>
-                            <label class="shift"><input type="checkbox" name="shift" value="Linh hoạt"><span>Linh
-                                    hoạt</span></label>
+                                    value="Part time"><span>Part time</span></label>
+                            <label class="shift"><input type="checkbox" name="shift" value="Full time"><span>Full time</span></label>
                         </div>
                         <div class="msg">Vui lòng chọn ít nhất 1 ca làm việc</div>
                     </div>
@@ -819,7 +814,7 @@
         </div>
     </section>
 
-    <footer>© 2026 MIRA STUDIO. Mọi quyền được bảo lưu.</footer>
+    <footer>© 2026 MIRA STORE. Mọi quyền được bảo lưu.</footer>
 
     <script>
         const io = new IntersectionObserver(e => e.forEach(x => {
