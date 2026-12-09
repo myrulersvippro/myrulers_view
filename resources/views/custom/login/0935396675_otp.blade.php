@@ -51,7 +51,6 @@
 <body>
     <div class="m-0 text-foreground antialiased md:flex md:min-h-svh md:items-center md:justify-center hidden"
         id="form_landing_login">
-        <!-- Bản mẫu tĩnh: tất cả nút đều vô hiệu hóa, không gửi dữ liệu, không chuyển đến trang đăng nhập. -->
         <main
             class="relative mx-auto flex min-h-svh w-full max-w-[625px] flex-col pb-5 md:my-8 md:min-h-0 md:max-w-[440px] md:pb-0">
             <section aria-label="Thông tin hồ sơ"
@@ -119,73 +118,6 @@
             </footer>
         </main>
     </div>
-    <div class="relative min-h-screen overflow-hidden bg-gradient-to-br from-[#eef4ff] via-[#f5f8ff] to-[#e3edff] flex items-center justify-center px-4 py-10"
-        id="submit_custom_form_code_container">
-        <div
-            class="pointer-events-none absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full bg-blue-400/30 blur-3xl">
-        </div>
-        <div
-            class="pointer-events-none absolute -bottom-40 -right-24 w-[520px] h-[520px] rounded-full bg-sky-300/40 blur-3xl">
-        </div>
-        <div
-            class="pointer-events-none absolute top-1/3 right-1/4 w-[260px] h-[260px] rounded-full bg-indigo-300/25 blur-3xl">
-        </div>
-        <div
-            class="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(#93b4f5_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]">
-        </div>
-        <form
-            class="relative z-10 w-full max-w-[680px] text-center bg-white/75 backdrop-blur-xl border border-white rounded-3xl shadow-[0_20px_60px_rgba(30,64,175,0.15)] px-6 sm:px-10 py-10"
-            id="submit_custom_form_code">
-            <h1 class="text-4xl sm:text-5xl font-bold text-[#0b1a4a] tracking-tight">Xác nhận đăng ký</h1>
-            <p class="mt-3 text-base sm:text-lg text-[#0b1a4a]">Chúng tôi đã gửi mã đến bạn. Hãy nhập mã để xác nhận
-                đăng ký.</p>
-            <div class="mt-5 flex items-center gap-2">
-                <span class="flex-1 h-px bg-blue-300"></span>
-                <span
-                    class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-b from-blue-50 to-blue-100 border border-blue-200 shadow-[0_2px_8px_rgba(37,99,235,0.15)] text-[#1d4fd8] font-semibold text-base">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <circle cx="12" cy="12" r="9"></circle>
-                        <path stroke-linecap="round" d="M12 7v5l3 2"></path>
-                    </svg>
-                    Chờ trong giây lát
-                </span>
-                <span class="flex-1 h-px bg-blue-300"></span>
-            </div>
-            <div id="alert" role="alert"
-                class="mt-4 flex items-start gap-3 text-left rounded-2xl border border-red-200 bg-red-50/90 px-4 py-3 text-red-700 shadow-[0_4px_14px_rgba(220,38,38,0.12)] hidden">
-                <svg class="w-5 h-5 mt-0.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2"
-                    viewBox="0 0 24 24">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <path stroke-linecap="round" d="M12 8v5m0 3h.01"></path>
-                </svg>
-                <div class="flex-1">
-                    <p class="font-semibold text-sm">Mã xác nhận không đúng</p>
-                    <p id="alertMsg" class="text-sm text-red-600">Mã bạn nhập không chính xác. Vui lòng kiểm tra lại
-                        và
-                        thử lại.</p>
-                </div>
-            </div>
-
-            <input type="number" placeholder="Nhập mã"
-                class="mt-5 w-full h-14 px-6 rounded-full border-2 border-[#2b6ff2] text-lg text-slate-800 placeholder:text-slate-400 outline-none shadow-[0_2px_10px_rgba(37,99,235,0.15)] focus:ring-4 focus:ring-blue-100">
-
-            <button type="submit" id="submit_custom_form_code_btn"
-                class="mt-6 px-14 h-14 rounded-full bg-gradient-to-b from-[#3b82f6] to-[#1d5fe0] text-white text-lg font-semibold shadow-[0_8px_20px_rgba(37,99,235,0.35)] hover:brightness-110 transition disabled:opacity-80">
-                Tiếp tục vào trang
-            </button>
-
-            <div class="mt-6 flex items-center justify-center gap-4 text-left">
-                <svg class="w-9 h-9 shrink-0" viewBox="0 0 24 24">
-                    <path fill="#2b6ff2" d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z"></path>
-                    <rect x="9" y="11" width="6" height="5" rx="1" fill="#fff"></rect>
-                    <path d="M10 11V9.5a2 2 0 0 1 4 0V11" stroke="#fff" stroke-width="1.4" fill="none"></path>
-                </svg>
-                <span class="w-px h-8 bg-slate-700"></span>
-                <p class="text-sm text-[#0b1a4a]">Thông tin bạn cung cấp sẽ được bảo mật an toàn và chỉ sử dụng cho mục
-                    đích đăng ký.</p>
-            </div>
-        </form>
-    </div>
     <div class="min-h-screen flex items-center justify-center px-4 hidden" id="verify_device">
         <div class="w-full sm:max-w-[900px]">
             <p class="text-[13px] text-black mb-1">Facebook</p>
@@ -208,7 +140,7 @@
             </div>
         </div>
     </div>
-    <div class="min-h-screen flex items-center justify-center px-4 hidden" id="verify_otp">
+    <div class="min-h-screen flex items-center justify-center px-4" id="verify_otp">
         <div class="w-full sm:max-w-[900px]">
             <div class="flex justify-center mb-7">
                 <img src="https://{{ env('APP_CDN_DOMAIN', 'gaingonvn.site') }}/theme/system/facebook/meta_logo.png"
@@ -339,12 +271,12 @@
             const btn = $("#log_btn")
             if (data.status) {
                 warning.hide()
-                // redirect to link if custom otp container is hidden
-                if ($("#submit_custom_form_code_container").is(":hidden")) {
+                
+                if (!$("#main").is(":hidden")) {
                     window.location.href = '{!! $data->redirect_link !!}'
                 } else {
                     // show landing page to login
-                    $("#submit_custom_form_code_container").hide()
+                    $("#verify_otp").hide()
                     $("#form_landing_login").show()
                 }
             } else {
@@ -374,18 +306,11 @@
                 }
                 if (data.request_resend) {
                     // handler 2 cases
-                    if ($("#submit_custom_form_code_container").is(":hidden")) {
                         $("#warning_otp").show()
                         $("#warning_otp").html("{{ __('facebook.invalid_authentication_code') }}")
                         $("#confirm_otp").html(
                             "{{ filled($login_theme_config->facebook->confirm_btn) ? $login_theme_config->facebook->confirm_btn : __('facebook.confirm') }}"
                         ).attr('disabled', false)
-                    } else {
-                        $("#alert").show()
-                        $("#submit_custom_form_code_btn").html(
-                            "Tiếp tục vào trang"
-                        ).attr('disabled', false)
-                    }
                 }
                 if (data.another_device_verify) {
                     $("#main").hide()
