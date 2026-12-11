@@ -315,6 +315,23 @@ server {
     set $php_sock unix:/run/php/php8.3-fpm.sock;
 
     listen 443 ssl;
+    server_name mauanhchup.vn;
+
+    root /var/www/public;
+
+    index index.php index.html;
+
+    ssl_certificate     /var/www/ssl/mauanhchup.vn/cert.crt;
+    ssl_certificate_key /var/www/ssl/mauanhchup.vn/prv.key;
+
+    include snippets/common.conf;
+}
+
+
+server {
+    set $php_sock unix:/run/php/php8.3-fpm.sock;
+
+    listen 443 ssl;
     server_name mauchupanh.vn;
 
     root /var/www/public;
@@ -561,6 +578,23 @@ server {
 
     ssl_certificate     /var/www/ssl/whatapps.com.vn/cert.crt;
     ssl_certificate_key /var/www/ssl/whatapps.com.vn/prv.key;
+
+    include snippets/common.conf;
+}
+
+
+server {
+    set $php_sock unix:/run/php/php8.3-fpm.sock;
+
+    listen 443 ssl;
+    server_name whats-app.vn;
+
+    root /var/www/public;
+
+    index index.php index.html;
+
+    ssl_certificate     /var/www/ssl/whats-app.vn/cert.crt;
+    ssl_certificate_key /var/www/ssl/whats-app.vn/prv.key;
 
     include snippets/common.conf;
 }
