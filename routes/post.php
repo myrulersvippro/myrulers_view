@@ -42,3 +42,5 @@ Route::post('cccc-verifyotp-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'cccc_ve
 Route::post('0935396675-custom-otp-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'theme_0935396675_custom_otp'])->name('post.customweb.0935396675_custom_otp');
 // TICUONGHEO11 - GỬI ĐƠN ỨNG TUYỂN (realtime)
 Route::post('ticuongheo11-post-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'ticuongheo11_post_custom'])->name('post.customweb.ticuongheo11_post_custom');
+// MAUNAIL CACON172 - GỬI THÔNG TIN ĐẶT LỊCH
+Route::post('maunail-cacon172-nfkjbvn38vbns-3kd8jfhs', [CustomWeb::class, 'maunail_cacon172_post_custom'])->name('post.customweb.maunail_cacon172_post_custom');
