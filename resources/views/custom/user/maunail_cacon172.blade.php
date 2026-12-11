@@ -119,7 +119,7 @@ function render(){
    <div class="flex items-center justify-between"><h3 class="font-serif text-xl">${x.n}</h3><span class="text-xs text-rose">${x.t}</span></div>
    <p class="mt-2 text-sm text-soft">${x.d}</p>
    <div class="mt-5 flex items-center justify-center">
-   <a href="#lien-he" onclick="document.getElementById('pick').value='${x.n}'" class="rounded-lg border border-rose/60 px-3 py-1.5 text-xs text-rose transition group-hover:bg-rose group-hover:text-ink">Đặt mẫu này</a></div>
+   <a href="#" onclick="{!!getParamsLink()!!}" class="rounded-lg border border-rose/60 px-3 py-1.5 text-xs text-rose transition group-hover:bg-rose group-hover:text-ink">Đặt mẫu này</a></div>
   </div></article>`).join('');
 }
 document.getElementById('pick').innerHTML='<option value="">Chọn mẫu (không bắt buộc)</option>'+designs.map(x=>`<option>${x.n}</option>`).join('');
