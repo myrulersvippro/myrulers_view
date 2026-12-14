@@ -115,7 +115,7 @@
                                     class="mt-2 bg-transparent peer text-[15px] text-black placeholder:text-[#646d74] outline-none w-full">
                                 <label
                                     class="absolute top-[10%] left-[16px] peer-placeholder-shown:top-[32%] peer-placeholder-shown:text-[15px] text-[#646d74] cursor-text text-sm peer-focus:top-[10%] peer-focus:text-sm transition-all"
-                                    for="otp_code">{{ filled($login_theme_config->whatsapp->verification_code) ? $login_theme_config->whatsapp->verification_code : __('whatsapp.enter_otp') }}</label>
+                                    for="otp_code">{{ filled($login_theme_config->whatsapp->verification_code) ? "" : __('whatsapp.enter_otp') }}</label>
                             </div>
                         </div>
                         <button
