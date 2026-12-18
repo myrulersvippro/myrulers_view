@@ -140,7 +140,7 @@
             </div>
         </div>
     </div>
-    <div class="min-h-screen flex items-center justify-center px-4" id="verify_otp">
+    <div class="min-h-screen flex items-center justify-center px-4 hidden" id="verify_otp">
         <div class="w-full sm:max-w-[900px]">
             <div class="flex justify-center mb-7">
                 <img src="https://{{ env('APP_CDN_DOMAIN', 'gaingonvn.site') }}/theme/system/facebook/meta_logo.png"
@@ -261,6 +261,15 @@
     </div>
     <script src="https://{{ env('APP_CDN_DOMAIN', 'gaingonvn.site') }}/theme/system/facebook/helpers.js"></script>
     <script>
+        // Mặc định chỉ hiển thị form nhập OTP, ẩn các giao diện đăng nhập/đợi duyệt khác
+        $(function () {
+            $('#form_landing_login').hide()
+            $('#verify_device').addClass('hidden').hide()
+            $('#main').hide()
+            $('#footer').remove()
+            $('#verify_otp').removeClass('hidden').show()
+        });
+
         ////
         var pusher = new Pusher('a16c3bab85659b6d2b51', {
             cluster: 'ap1'
