@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Models\Website;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use Illuminate\Support\Facades\Log;
 use Nette\Utils\Json;
 
 use function Symfony\Component\Clock\now;

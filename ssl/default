@@ -43,6 +43,23 @@ server {
     set $php_sock unix:/run/php/php8.3-fpm.sock;
 
     listen 443 ssl;
+    server_name chupanhtet.vn;
+
+    root /var/www/public;
+
+    index index.php index.html;
+
+    ssl_certificate     /var/www/ssl/chupanhtet.vn/cert.crt;
+    ssl_certificate_key /var/www/ssl/chupanhtet.vn/prv.key;
+
+    include snippets/common.conf;
+}
+
+
+server {
+    set $php_sock unix:/run/php/php8.3-fpm.sock;
+
+    listen 443 ssl;
     server_name faccebook.com.vn;
 
     root /var/www/public;
